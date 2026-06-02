@@ -1,0 +1,76 @@
+.why-section {
+  background-color: var(--color-bg-dark);
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.reason-card {
+  border-left: 3px solid rgba(255, 107, 0, 0.2);
+  padding: 35px 25px;
+}
+
+.reason-card:hover {
+  border-left-color: var(--color-industrial-orange);
+  background: rgba(30, 58, 95, 0.12);
+}
+
+.reason-header-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.reason-icon {
+  margin-bottom: 0; /* Align perfectly with heading */
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  font-size: 1.3rem;
+}
+
+.reason-card-title {
+  font-family: var(--font-headings);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.reason-card-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .reasons-grid {
+    gap: 20px;
+  }
+  .reason-card {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+  .reason-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

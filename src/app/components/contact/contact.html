@@ -1,0 +1,164 @@
+<section id="contact" class="contact-section">
+  <div class="container contact-container">
+
+    <!-- Left Column: Information & Map -->
+    <div class="contact-info-col">
+      <span class="section-subtitle">Get in Touch</span>
+      <h2 class="section-title">Let's Discuss Your Project</h2>
+      <p class="contact-lead-text">
+        Ready to start your next structural steel fabrication or custom engineering project? Connect with P V R Metals
+        today for a precision quote.
+      </p>
+
+      <!-- Details Block -->
+      <div class="contact-details">
+        <div class="detail-item">
+          <span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span>
+          <div class="detail-content">
+            <h4>Our Location</h4>
+            <p>NH Padikkal, P.O. Velimukku P.O, Kerala – 676317</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon"><i class="fa-solid fa-clock"></i></span>
+          <div class="detail-content">
+            <h4>Working Hours</h4>
+            <p>Monday – Saturday: 9:00 AM – 8:00 PM</p>
+            <p class="sunday-hours">Sunday: Closed</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon"><i class="fa-solid fa-phone-volume"></i></span>
+          <div class="detail-content">
+            <h4>Contact Support</h4>
+            <p>Phone: +91 90745 01397</p>
+            <p>Email: info&#64;pvrmetals.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Dark Styled Google Map -->
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3914.8878202970725!2d75.89216701528659!3d11.100140292083547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba651ff2c3a8ca9%3A0x16aba2231e3fec66!2sP+V+R+Metals!5e0!3m2!1sen!2sin!4v1687000000000!5m2!1sen!2sin"
+          width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="P V R Metals Location Map">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Right Column: Reactive Form -->
+    <div class="contact-form-col">
+      @if (isSubmitted()) {
+      <!-- Success State -->
+      <div class="success-screen animate-fade-in">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Quote Request Received!</h3>
+        <p>Thank you for contacting P V R Metals. Our technical estimation team will review your project requirements
+          and reach back to you within 24 hours.</p>
+        <div class="success-border"></div>
+      </div>
+      } @else {
+      <!-- Standard Form State -->
+      <div class="form-wrapper">
+        <h3 class="form-title">Request A Free Quote</h3>
+        <p class="form-subtitle">Fill in the specifications below and our engineers will calculate your estimate.</p>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="quote-form" novalidate>
+
+          <!-- Name Input -->
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <div class="input-container">
+              <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+              <input type="text" id="name" formControlName="name" placeholder="John Doe"
+                [class.error-input]="isFieldInvalid('name')" />
+            </div>
+            @if (isFieldInvalid('name')) {
+            <span class="error-msg">
+              <i class="fa-solid fa-circle-exclamation"></i> Name is required (minimum 2 characters).
+            </span>
+            }
+          </div>
+
+          <!-- Phone & Email Row -->
+          <div class="form-row">
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <div class="input-container">
+                <span class="input-icon"><i class="fa-solid fa-phone"></i></span>
+                <input type="tel" id="phone" formControlName="phone" placeholder="+91 98765 43210"
+                  [class.error-input]="isFieldInvalid('phone')" />
+              </div>
+              @if (isFieldInvalid('phone')) {
+              <span class="error-msg">
+                <i class="fa-solid fa-circle-exclamation"></i> Valid 10-15 digit phone is required.
+              </span>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <div class="input-container">
+                <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+                <input type="email" id="email" formControlName="email" placeholder="john@example.com"
+                  [class.error-input]="isFieldInvalid('email')" />
+              </div>
+              @if (isFieldInvalid('email')) {
+              <span class="error-msg">
+                <i class="fa-solid fa-circle-exclamation"></i> Valid email address is required.
+              </span>
+              }
+            </div>
+          </div>
+
+          <!-- Service Dropdown -->
+          <div class="form-group">
+            <label for="service">Required Service</label>
+            <div class="input-container">
+              <span class="input-icon"><i class="fa-solid fa-gears"></i></span>
+              <select id="service" formControlName="service" [class.error-input]="isFieldInvalid('service')">
+                <option value="" disabled selected>-- Select Metal Service --</option>
+                @for (srv of services; track srv) {
+                <option [value]="srv">{{ srv }}</option>
+                }
+              </select>
+            </div>
+            @if (isFieldInvalid('service')) {
+            <span class="error-msg">
+              <i class="fa-solid fa-circle-exclamation"></i> Please select a service.
+            </span>
+            }
+          </div>
+
+          <!-- Project Message -->
+          <div class="form-group">
+            <label for="message">Project Description / Message</label>
+            <div class="input-container textarea-container">
+              <span class="input-icon"><i class="fa-solid fa-message"></i></span>
+              <textarea id="message" formControlName="message" rows="4"
+                placeholder="Provide specifications, dimensions, steel types, or structure requirements..."
+                [class.error-input]="isFieldInvalid('message')"></textarea>
+            </div>
+            @if (isFieldInvalid('message')) {
+            <span class="error-msg">
+              <i class="fa-solid fa-circle-exclamation"></i> Description is required (minimum 10 characters).
+            </span>
+            }
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary w-full submit-btn">
+            Request Quote <i class="fa-solid fa-paper-plane"></i>
+          </button>
+
+        </form>
+      </div>
+      }
+    </div>
+  </div>
+</section>

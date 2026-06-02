@@ -1,0 +1,37 @@
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Our Services</span>
+      <h2 class="section-title">What We Fabricate & Build</h2>
+      <p class="section-desc">
+        We offer a complete suite of steel fabrication, custom machining, welding, and metal manufacturing services across industrial and commercial sectors in Kerala.
+      </p>
+    </div>
+
+    <!-- Responsive Card Grid -->
+    <div class="services-grid">
+      @for (srv of servicesList; track srv.name) {
+        <div class="industrial-card service-card">
+          <!-- Card Image Header -->
+          <div class="service-image-wrapper">
+            <img [src]="srv.image" [alt]="srv.name" class="service-card-img" loading="lazy" />
+            <div class="service-image-overlay"></div>
+            <!-- Overlapping Icon -->
+            <div class="service-floating-icon">
+              <i [class]="srv.icon"></i>
+            </div>
+          </div>
+          
+          <!-- Card Content Body -->
+          <div class="service-card-body">
+            <h3 class="service-card-title">{{ srv.name }}</h3>
+            <p class="service-card-desc">{{ srv.desc }}</p>
+            <div class="service-card-footer" (click)="scrollToContact()" style="cursor: pointer;">
+              <span class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

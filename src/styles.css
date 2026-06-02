@@ -1,1 +1,367 @@
-/* You can add global styles to this file, and also import other style files */
+/* 
+   P V R Metals - Premium Industrial Design Stylesheet
+   Color Palette:
+     - Dark Charcoal: #121212
+     - Steel Blue: #1E3A5F
+     - Metallic Silver: #C0C0C0
+     - Industrial Orange: #FF6B00
+     - White: #FFFFFF
+*/
+
+:root {
+  /* Colors */
+  --color-dark-charcoal: #121212;
+  --color-steel-blue: #1E3A5F;
+  --color-steel-blue-light: #2C5385;
+  --color-metallic-silver: #C0C0C0;
+  --color-industrial-orange: #FF6B00;
+  --color-industrial-orange-hover: #E05E00;
+  --color-white: #FFFFFF;
+  --color-bg-dark: #121212;
+  --color-bg-card: rgba(30, 58, 95, 0.08);
+  --color-card-border: rgba(192, 192, 192, 0.15);
+  --color-glass-bg: rgba(18, 18, 18, 0.7);
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #E5E7EB;
+
+  /* Typography */
+  --font-headings: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Transitions & FX */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --box-shadow-premium: 0 15px 35px rgba(0, 0, 0, 0.6);
+  --box-shadow-orange: 0 0 15px rgba(255, 107, 0, 0.4);
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+}
+
+/* Reset & Base Elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Fixed navbar buffer */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #181818;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-steel-blue);
+  border: 2px solid #181818;
+  border-radius: var(--border-radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-industrial-orange);
+}
+
+/* Headings Styling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-white);
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+/* Base Layout Classes */
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+section {
+  padding: 100px 0;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Common Section Title */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  color: var(--color-industrial-orange);
+  font-family: var(--font-headings);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-industrial-orange);
+}
+
+.section-desc {
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 15px auto 0 auto;
+  font-size: 1.1rem;
+}
+
+/* Premium Industrial Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-family: var(--font-headings);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.btn-primary {
+  background-color: var(--color-industrial-orange);
+  color: var(--color-white);
+  border: 1px solid var(--color-industrial-orange);
+  box-shadow: var(--box-shadow-orange);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-industrial-orange-hover);
+  border-color: var(--color-industrial-orange-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.6);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism & Metallic Cards */
+.industrial-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.industrial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-steel-blue-light), var(--color-industrial-orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition-smooth);
+}
+
+.industrial-card:hover {
+  transform: translateY(-5px);
+  background: rgba(30, 58, 95, 0.15);
+  border-color: rgba(255, 107, 0, 0.3);
+  box-shadow: var(--box-shadow-premium);
+}
+
+.industrial-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Icon Containers */
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--color-industrial-orange);
+  font-size: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.industrial-card:hover .card-icon {
+  background: var(--color-industrial-orange);
+  color: var(--color-white);
+  transform: rotateY(180deg);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-fade-up {
+  animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Grid helper */
+.grid-responsive {
+  display: grid;
+  gap: 30px;
+}
+
+/* Media Queries for responsive styling */
+@media (max-width: 768px) {
+  section {
+    padding: 70px 0;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+  .section-desc {
+    font-size: 1rem;
+  }
+}
+
+/* Site-wide Paragraph Typography Optimization (Excludes Footer Area) */
+body p:not(.footer-section p):not(.footer-block p):not(.footer-bottom p) {
+  font-size: 1.25rem !important;
+  line-height: 1.8;
+}
+
+/* Global Floating WhatsApp Widget */
+.whatsapp-floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4), 0 8px 30px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-floating-btn:hover {
+  transform: scale(1.1) rotate(5deg);
+  background-color: #20BA5A;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6), 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Adjust floating button position for smaller viewports */
+@media (max-width: 768px) {
+  .whatsapp-floating-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+}

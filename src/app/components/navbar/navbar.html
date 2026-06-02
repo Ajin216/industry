@@ -1,0 +1,84 @@
+<header class="navbar-header" [class.scrolled]="isScrolled()">
+  <div class="navbar-container">
+    <div class="logo" (click)="scrollToSection('home')">
+      <span class="logo-icon"><i class="fa-solid fa-gears"></i></span>
+      <div class="logo-text">
+        <span class="brand-name">P V R</span>
+        <span class="brand-sub">METALS</span>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="nav-desktop">
+      <ul class="nav-list">
+        <li>
+          <a (click)="scrollToSection('home')" [class.active]="activeSection() === 'home'">Home</a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('about')" [class.active]="activeSection() === 'about'">About</a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('services')" [class.active]="activeSection() === 'services'">Services</a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('why-choose-us')" [class.active]="activeSection() === 'why-choose-us'">Why Choose Us</a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('contact')" [class.active]="activeSection() === 'contact'">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Desktop Call to Action -->
+    <div class="nav-actions">
+      <button class="nav-cta" (click)="scrollToSection('contact')">
+        Get A Quote <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button class="mobile-toggle" (click)="toggleMenu()" aria-label="Toggle Menu">
+      <span class="bar" [class.open]="isMenuOpen()"></span>
+      <span class="bar" [class.open]="isMenuOpen()"></span>
+      <span class="bar" [class.open]="isMenuOpen()"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-mobile-drawer" [class.open]="isMenuOpen()">
+    <nav class="nav-mobile">
+      <ul class="mobile-nav-list">
+        <li>
+          <a (click)="scrollToSection('home')" [class.active]="activeSection() === 'home'">
+            <i class="fa-solid fa-house"></i> Home
+          </a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('about')" [class.active]="activeSection() === 'about'">
+            <i class="fa-solid fa-circle-info"></i> About Us
+          </a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('services')" [class.active]="activeSection() === 'services'">
+            <i class="fa-solid fa-screwdriver-wrench"></i> Our Services
+          </a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('why-choose-us')" [class.active]="activeSection() === 'why-choose-us'">
+            <i class="fa-solid fa-award"></i> Why Choose Us
+          </a>
+        </li>
+        <li>
+          <a (click)="scrollToSection('contact')" [class.active]="activeSection() === 'contact'">
+            <i class="fa-solid fa-envelope"></i> Contact Us
+          </a>
+        </li>
+        <li class="mobile-cta-li">
+          <button class="nav-cta w-full" (click)="scrollToSection('contact')">
+            Get A Quote
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

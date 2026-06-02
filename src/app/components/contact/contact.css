@@ -1,0 +1,316 @@
+.contact-section {
+  background-color: #121212;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Contact Details (Left Column) */
+.contact-lead-text {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.detail-icon {
+  background: rgba(30, 58, 95, 0.2);
+  border: 1px solid rgba(192, 192, 192, 0.15);
+  color: var(--color-industrial-orange);
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.detail-content h4 {
+  font-family: var(--font-headings);
+  font-size: 1.15rem;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.detail-content p {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.sunday-hours {
+  color: #ff4d4d !important;
+  font-weight: 500;
+}
+
+/* Premium Grayscaled Map Embed */
+.map-wrapper {
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--box-shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+.map-wrapper:hover {
+  border-color: var(--color-industrial-orange);
+}
+
+/* Quote Form (Right Column) */
+.form-wrapper {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  padding: 40px;
+  box-shadow: var(--box-shadow-premium);
+  position: relative;
+}
+
+.form-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-industrial-orange);
+  border-top-left-radius: var(--border-radius-md);
+  border-top-right-radius: var(--border-radius-md);
+}
+
+.form-title {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.form-group label {
+  font-family: var(--font-headings);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-metallic-silver);
+  letter-spacing: 0.5px;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 20px;
+  color: var(--color-text-secondary);
+  font-size: 1.2rem;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  width: 100%;
+  padding: 16px 20px 16px 52px;
+  background-color: rgba(18, 18, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.quote-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+/* custom dropdown arrow */
+.input-container::after {
+  content: '\f107';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 20px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  font-size: 1.2rem;
+}
+
+.input-container.textarea-container::after {
+  content: none;
+}
+
+.quote-form textarea {
+  padding-top: 15px;
+  resize: vertical;
+}
+
+/* Focus States */
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  border-color: var(--color-industrial-orange);
+  background-color: rgba(18, 18, 18, 0.9);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.15);
+}
+
+.quote-form input:focus + .input-icon,
+.quote-form select:focus + .input-icon,
+.quote-form textarea:focus + .input-icon {
+  color: var(--color-industrial-orange);
+}
+
+/* Validations Errors */
+.error-input {
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.15) !important;
+}
+
+.error-msg {
+  color: #ff4d4d;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Form Dual Row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.submit-btn {
+  margin-top: 10px;
+  padding: 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Success Screen state */
+.success-screen {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius-md);
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: var(--box-shadow-premium);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 480px;
+}
+
+.success-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #00e676;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #00e676;
+  margin-bottom: 25px;
+  animation: scale-up 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scale-up {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.success-screen h3 {
+  font-size: 1.8rem;
+  color: var(--color-white);
+  margin-bottom: 15px;
+}
+
+.success-screen p {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+.success-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #00e676, var(--color-industrial-orange));
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .form-wrapper {
+    padding: 30px 20px;
+  }
+}

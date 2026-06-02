@@ -1,0 +1,38 @@
+<section id="home" class="hero-section">
+  <div class="hero-bg-overlay"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Welcoming to the Future of Steel</span>
+      <h1 class="hero-title animate-fade-in">P V R METALS</h1>
+      <h2 class="hero-subtitle">Precision Steel Fabrication & Metal Manufacturing</h2>
+      <p class="hero-desc">
+        Delivering high-quality fabrication, welding, metal manufacturing, and industrial construction solutions across
+        Kerala. Since 2012, we have set the gold standard in premium structural metal works.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" (click)="scrollToContact()">
+          Get A Quote <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button class="btn btn-secondary" (click)="scrollToContact()">
+          Contact Us <i class="fa-solid fa-phone"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Achievement Grid -->
+    <div class="achievement-grid">
+      @for (item of achievements; track item.label) {
+      <div class="achievement-card">
+        <div class="achievement-icon">
+          <i [class]="item.icon"></i>
+        </div>
+        <div class="achievement-info">
+          <span class="achievement-number">{{ item.number }}</span>
+          <span class="achievement-label">{{ item.label }}</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
