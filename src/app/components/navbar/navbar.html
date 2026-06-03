@@ -1,84 +1,105 @@
-<header class="navbar-header" [class.scrolled]="isScrolled()">
-  <div class="navbar-container">
-    <div class="logo" (click)="scrollToSection('home')">
-      <span class="logo-icon"><i class="fa-solid fa-gears"></i></span>
-      <div class="logo-text">
-        <span class="brand-name">P V R</span>
-        <span class="brand-sub">METALS</span>
+<header 
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-slate-100"
+  [class.bg-stark-white]="isScrolled()"
+  [class.bg-stark-white/90]="!isScrolled()"
+  [class.backdrop-blur-md]="!isScrolled()"
+  [class.shadow-md]="isScrolled()"
+  [class.shadow-sm]="!isScrolled()"
+>
+  <div class="w-full px-6 md:px-12 lg:px-16 h-20 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a 
+      routerLink="/" 
+      (click)="closeMenu()"
+      class="flex items-center gap-3 cursor-pointer group select-none"
+    >
+      <div class="bg-gradient-to-tr from-corporate-blue to-accent-cyan text-stark-white p-2.5 flex items-center justify-center rounded-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+        <i class="fa-solid fa-gears text-lg md:text-xl"></i>
       </div>
-    </div>
+      <div class="flex flex-col">
+        <span class="text-corporate-dark font-black text-xl md:text-2xl leading-none uppercase tracking-tighter">P V R</span>
+        <span class="text-corporate-blue font-black text-xs md:text-sm leading-none uppercase tracking-widest mt-0.5">METALS</span>
+      </div>
+    </a>
 
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-desktop">
-      <ul class="nav-list">
-        <li>
-          <a (click)="scrollToSection('home')" [class.active]="activeSection() === 'home'">Home</a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('about')" [class.active]="activeSection() === 'about'">About</a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('services')" [class.active]="activeSection() === 'services'">Services</a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('why-choose-us')" [class.active]="activeSection() === 'why-choose-us'">Why Choose Us</a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('contact')" [class.active]="activeSection() === 'contact'">Contact</a>
-        </li>
-      </ul>
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-2">
+      @for (link of [
+        { path: '/', label: 'Home' },
+        { path: '/services', label: 'Services' },
+        { path: '/gallery', label: 'Gallery' },
+        { path: '/videos', label: 'Videos' },
+        { path: '/about', label: 'About Us' },
+        { path: '/contact', label: 'Contact' }
+      ]; track link.path) {
+        <a 
+          [routerLink]="link.path"
+          routerLinkActive="active-nav-link"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          class="text-slate-600 font-medium tracking-wide text-sm px-4 py-2 border-b-2 border-transparent hover:text-corporate-blue transition-all"
+        >
+          {{ link.label }}
+        </a>
+      }
     </nav>
 
-    <!-- Desktop Call to Action -->
-    <div class="nav-actions">
-      <button class="nav-cta" (click)="scrollToSection('contact')">
-        Get A Quote <i class="fa-solid fa-arrow-right"></i>
-      </button>
+    <!-- Desktop CTA (Polished Rounded Corporate Button) -->
+    <div class="hidden lg:block">
+      <a 
+        routerLink="/contact" 
+        class="bg-corporate-blue hover:bg-corporate-blue-hover text-stark-white font-medium tracking-wide text-sm px-6 py-3 rounded-full shadow-sm hover:shadow-lg transition-all inline-block select-none"
+      >
+        Get A Quote <i class="fa-solid fa-arrow-right ml-1"></i>
+      </a>
     </div>
 
-    <!-- Mobile Hamburger Toggle -->
-    <button class="mobile-toggle" (click)="toggleMenu()" aria-label="Toggle Menu">
-      <span class="bar" [class.open]="isMenuOpen()"></span>
-      <span class="bar" [class.open]="isMenuOpen()"></span>
-      <span class="bar" [class.open]="isMenuOpen()"></span>
+    <!-- Mobile Hamburger Toggle button -->
+    <button 
+      (click)="toggleMenu()" 
+      class="lg:hidden text-slate-700 focus:outline-none flex flex-col justify-center items-center w-10 h-10 rounded-lg hover:bg-slate-50 transition-colors"
+      aria-label="Toggle Menu"
+    >
+      <div class="w-6 h-0.5 bg-slate-700 transition-all duration-300" [class.rotate-45]="isMenuOpen()" [class.translate-y-1.5]="isMenuOpen()"></div>
+      <div class="w-6 h-0.5 bg-slate-700 my-1 transition-all duration-300" [class.opacity-0]="isMenuOpen()"></div>
+      <div class="w-6 h-0.5 bg-slate-700 transition-all duration-300" [class.-rotate-45]="isMenuOpen()" [class.-translate-y-1.5]="isMenuOpen()"></div>
     </button>
   </div>
 
-  <!-- Mobile Drawer -->
-  <div class="nav-mobile-drawer" [class.open]="isMenuOpen()">
-    <nav class="nav-mobile">
-      <ul class="mobile-nav-list">
-        <li>
-          <a (click)="scrollToSection('home')" [class.active]="activeSection() === 'home'">
-            <i class="fa-solid fa-house"></i> Home
-          </a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('about')" [class.active]="activeSection() === 'about'">
-            <i class="fa-solid fa-circle-info"></i> About Us
-          </a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('services')" [class.active]="activeSection() === 'services'">
-            <i class="fa-solid fa-screwdriver-wrench"></i> Our Services
-          </a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('why-choose-us')" [class.active]="activeSection() === 'why-choose-us'">
-            <i class="fa-solid fa-award"></i> Why Choose Us
-          </a>
-        </li>
-        <li>
-          <a (click)="scrollToSection('contact')" [class.active]="activeSection() === 'contact'">
-            <i class="fa-solid fa-envelope"></i> Contact Us
-          </a>
-        </li>
-        <li class="mobile-cta-li">
-          <button class="nav-cta w-full" (click)="scrollToSection('contact')">
-            Get A Quote
-          </button>
-        </li>
-      </ul>
-    </nav>
+  <!-- Mobile Menu Drawer (Polished rounded entries) -->
+  <div 
+    [class.max-h-screen]="isMenuOpen()"
+    [class.max-h-0]="!isMenuOpen()"
+    class="lg:hidden w-full bg-stark-white border-t border-slate-100 overflow-hidden transition-all duration-300 ease-in-out"
+  >
+    <div class="px-6 py-6 flex flex-col gap-2">
+      @for (link of [
+        { path: '/', label: 'Home', icon: 'fa-house' },
+        { path: '/services', label: 'Services', icon: 'fa-screwdriver-wrench' },
+        { path: '/gallery', label: 'Gallery', icon: 'fa-images' },
+        { path: '/videos', label: 'Videos', icon: 'fa-video' },
+        { path: '/about', label: 'About Us', icon: 'fa-circle-info' },
+        { path: '/contact', label: 'Contact Us', icon: 'fa-envelope' }
+      ]; track link.path) {
+        <a 
+          [routerLink]="link.path"
+          routerLinkActive="active-mobile-link"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          (click)="closeMenu()"
+          class="text-slate-600 font-medium tracking-wide text-base py-3.5 px-4 flex items-center gap-3 border-l-4 border-transparent rounded-lg hover:bg-slate-50 transition-all"
+        >
+          <i class="fa-solid {{ link.icon }} w-6 text-slate-400"></i> {{ link.label }}
+        </a>
+      }
+      
+      <div class="pt-4 mt-2 border-t border-slate-100">
+        <a 
+          routerLink="/contact" 
+          (click)="closeMenu()"
+          class="w-full text-center bg-corporate-blue hover:bg-corporate-blue-hover text-stark-white font-medium tracking-wide text-base py-4 rounded-full shadow-sm hover:shadow-lg inline-block select-none transition-all"
+        >
+          Request A Tonnage Quote
+        </a>
+      </div>
+    </div>
   </div>
 </header>

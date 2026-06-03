@@ -1,66 +1,152 @@
-<footer class="footer-section">
-  <div class="container footer-container">
+<footer class="relative bg-gradient-to-b from-slate-900 via-slate-950 to-black text-slate-300 py-20 font-sans overflow-hidden border-t border-slate-800">
+  <!-- Soft glowing accent lights in background -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-corporate-blue/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-cyan/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="w-full px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 relative z-10">
     
-    <!-- Info Block -->
-    <div class="footer-block footer-info">
-      <div class="footer-logo" (click)="scrollToSection('home')">
-        <span class="logo-icon"><i class="fa-solid fa-gears"></i></span>
-        <div class="logo-text">
-          <span class="brand-name">P V R</span>
-          <span class="brand-sub">METALS</span>
+    <!-- Column 1: Brand & Slogan -->
+    <div class="lg:col-span-4 space-y-6">
+      <a routerLink="/" class="flex items-center gap-3 cursor-pointer group select-none">
+        <div class="bg-gradient-to-tr from-corporate-blue to-accent-cyan text-stark-white p-2.5 flex items-center justify-center rounded-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+          <i class="fa-solid fa-gears text-lg md:text-xl"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-stark-white font-black text-xl md:text-2xl leading-none uppercase tracking-tighter">P V R</span>
+          <span class="text-accent-cyan font-black text-xs md:text-sm leading-none uppercase tracking-widest mt-0.5">METALS</span>
+        </div>
+      </a>
+      <p class="text-sm md:text-base leading-relaxed text-slate-400 max-w-sm font-light">
+        Transforming possibility into structural performance. We engineer premium structural steel skeletons, robust plant trusses, and high-tolerance steel fabrications for South India's enterprise sector.
+      </p>
+      
+      <!-- Socials (Glowing rounded icons) -->
+      <div class="flex gap-3">
+        @for (social of [
+          { icon: 'fa-facebook-f', url: 'https://facebook.com', label: 'Facebook' },
+          { icon: 'fa-linkedin-in', url: 'https://linkedin.com', label: 'LinkedIn' },
+          { icon: 'fa-whatsapp', url: 'https://wa.me/919074501397', label: 'WhatsApp' },
+          { icon: 'fa-instagram', url: 'https://instagram.com', label: 'Instagram' }
+        ]; track social.label) {
+          <a 
+            [href]="social.url" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            [aria-label]="social.label"
+            class="w-10 h-10 bg-slate-800/40 text-slate-400 border border-slate-700/30 rounded-full flex items-center justify-center hover:bg-corporate-blue hover:text-stark-white hover:border-corporate-blue shadow-sm hover:shadow-[0_0_15px_rgba(0,51,160,0.4)] transition-all duration-300"
+          >
+            <i class="fa-brands {{ social.icon }}"></i>
+          </a>
+        }
+      </div>
+    </div>
+
+    <!-- Column 2: Index list -->
+    <div class="lg:col-span-2 space-y-6 lg:pl-4">
+      <div class="relative inline-block">
+        <h3 class="text-stark-white font-bold text-sm tracking-wider uppercase">
+          Quick Links
+        </h3>
+        <span class="absolute -bottom-1.5 left-0 w-8 h-0.5 bg-accent-cyan"></span>
+      </div>
+      <ul class="space-y-3.5 text-sm">
+        @for (link of [
+          { path: '/', label: 'Home' },
+          { path: '/services', label: 'Our Services' },
+          { path: '/gallery', label: 'Project Gallery' },
+          { path: '/videos', label: 'Process Videos' },
+          { path: '/about', label: 'About Company' },
+          { path: '/contact', label: 'Contact Us' }
+        ]; track link.path) {
+          <li>
+            <a 
+              [routerLink]="link.path" 
+              class="text-slate-400 hover:text-accent-cyan flex items-center gap-1.5 transition-all duration-300 hover:translate-x-1 group"
+            >
+              <i class="fa-solid fa-angle-right text-3xs text-accent-cyan opacity-70 group-hover:opacity-100 transition-opacity"></i> 
+              <span class="font-light">{{ link.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Column 3: Geographic coordinates -->
+    <div class="lg:col-span-3 space-y-6">
+      <div class="relative inline-block">
+        <h3 class="text-stark-white font-bold text-sm tracking-wider uppercase">
+          Headquarters
+        </h3>
+        <span class="absolute -bottom-1.5 left-0 w-8 h-0.5 bg-accent-cyan"></span>
+      </div>
+      <ul class="space-y-4 text-sm text-slate-400 font-light">
+        <li class="flex items-start gap-3">
+          <i class="fa-solid fa-location-dot text-accent-cyan text-base mt-1 shrink-0"></i>
+          <span>
+            NH Padikkal, P.O. Velimukku,<br>
+            Malappuram, Kerala 676317
+          </span>
+        </li>
+        <li class="flex items-start gap-3 border-t border-slate-800/80 pt-3">
+          <i class="fa-solid fa-compass text-accent-cyan text-base mt-1 shrink-0"></i>
+          <span>
+            <span class="text-2xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">Landmark Indicator</span>
+            Near Cherali IOC (Indian Oil Corporation) fuel pump.
+          </span>
+        </li>
+        <li class="flex items-start gap-3 border-t border-slate-800/80 pt-3">
+          <i class="fa-solid fa-phone text-accent-cyan text-base mt-1 shrink-0"></i>
+          <span>
+            <a href="tel:+919074501397" class="hover:text-accent-cyan text-stark-white transition-colors underline decoration-slate-700 hover:decoration-accent-cyan underline-offset-4 font-medium">+91 90745 01397</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Operations & Payments -->
+    <div class="lg:col-span-3 space-y-6">
+      <div class="relative inline-block">
+        <h3 class="text-stark-white font-bold text-sm tracking-wider uppercase">
+          Operations
+        </h3>
+        <span class="absolute -bottom-1.5 left-0 w-8 h-0.5 bg-accent-cyan"></span>
+      </div>
+      <ul class="space-y-4 text-sm text-slate-400 font-light">
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-clock text-accent-cyan text-base mt-0.5 shrink-0"></i>
+          <span>
+            Mon - Sat: 9 AM - 8 PM<br>
+            <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded px-2 py-0.5 text-2xs font-semibold tracking-wider uppercase mt-1.5 inline-block">Sunday: Closed</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="pt-4 border-t border-slate-800/80">
+        <h4 class="text-slate-500 font-bold text-2xs uppercase tracking-wider mb-3">Accepted Channels</h4>
+        <div class="flex flex-wrap gap-1.5">
+          @for (mode of ['Cash', 'Visa', 'MasterCard', 'Rupay', 'Amex', 'Cheque / DD']; track mode) {
+            <span class="bg-slate-800/40 text-slate-300 border border-slate-700/30 rounded px-2.5 py-1 text-2xs font-medium hover:border-accent-cyan hover:text-accent-cyan transition-colors duration-300">
+              {{ mode }}
+            </span>
+          }
         </div>
       </div>
-      <p class="footer-slogan">
-        Precision engineered steel structures, robust fabrication systems, and premium welding works shaping Kerala's industrial footprint since 2012.
-      </p>
-      <div class="social-links">
-        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://wa.me/919074501397?text=Hi%20P%20V%20R%20Metals,%20I'm%20interested%20in%20your%20metal%20fabrication%20services." target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      </div>
-    </div>
-
-    <!-- Quick Links Block -->
-    <div class="footer-block footer-links">
-      <h3>Quick Links</h3>
-      <ul class="footer-link-list">
-        <li><a (click)="scrollToSection('home')"><i class="fa-solid fa-angle-right"></i> Home</a></li>
-        <li><a (click)="scrollToSection('about')"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
-        <li><a (click)="scrollToSection('services')"><i class="fa-solid fa-angle-right"></i> Our Services</a></li>
-        <li><a (click)="scrollToSection('why-choose-us')"><i class="fa-solid fa-angle-right"></i> Why Choose Us</a></li>
-        <li><a (click)="scrollToSection('contact')"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
-      </ul>
-    </div>
-
-    <!-- Contact Info Block -->
-    <div class="footer-block footer-contact">
-      <h3>Factory & Office</h3>
-      <ul class="footer-contact-list">
-        <li>
-          <i class="fa-solid fa-location-dot"></i>
-          <span>NH Padikkal, Velimukku P.O,<br>Malappuram Dist, Kerala – 676317</span>
-        </li>
-        <li>
-          <i class="fa-solid fa-phone"></i>
-          <span><a href="tel:+919074501397" style="color: inherit; text-decoration: underline;">+91 90745 01397</a></span>
-        </li>
-        <li>
-          <i class="fa-solid fa-envelope"></i>
-          <span>info&#64;pvrmetals.com<br>support&#64;pvrmetals.com</span>
-        </li>
-      </ul>
     </div>
 
   </div>
 
-  <!-- Bottom Bar -->
-  <div class="footer-bottom">
-    <div class="container footer-bottom-container">
-      <p class="copyright">&copy; 2026 P V R Metals. All Rights Reserved. Designed for Precision.</p>
-      <button class="back-to-top" (click)="scrollToSection('home')" aria-label="Back to top">
-        Back To Top <i class="fa-solid fa-circle-arrow-up"></i>
-      </button>
+  <!-- Bottom Bar (Strict corporate copyright) -->
+  <div class="border-t border-slate-800/80 pt-8 mt-4 relative z-10">
+    <div class="w-full px-6 md:px-12 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-light tracking-wide text-slate-500">
+      <p class="text-center md:text-left">&copy; 2026 P V R Metals. All rights reserved. Transforming possibility into structural performance.</p>
+      
+      <!-- Back to top button -->
+      <a 
+        href="#" 
+        class="inline-flex items-center gap-2 hover:text-accent-cyan text-slate-400 transition-colors border border-slate-800 hover:border-accent-cyan/30 bg-slate-900/50 hover:bg-slate-800 px-4 py-2 rounded-full text-2xs font-semibold tracking-widest uppercase"
+      >
+        BACK TO TOP <i class="fa-solid fa-arrow-up text-xs animate-bounce"></i>
+      </a>
     </div>
   </div>
 </footer>

@@ -1,0 +1,138 @@
+<section class="py-24 bg-airy-gray min-h-screen">
+  <div class="w-full px-6 md:px-12 lg:px-16">
+    <!-- Section Header (Sleek Corporate style) -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block mb-3">// MODERN PORTFOLIO</span>
+      <h1 class="text-4xl md:text-5xl font-light text-corporate-dark uppercase tracking-tight leading-tight">
+        OUR STRUCTURAL <span class="font-bold text-corporate-blue">PROJECT GALLERY</span>
+      </h1>
+      <p class="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mt-4 font-light">
+        A photographic catalog of high-load factory frames, roof trusses, CNC brackets, and architectural metal fabrications successfully installed at regional sites.
+      </p>
+    </div>
+
+    <!-- Sticky Horizontal Filter Bar -->
+    <div class="sticky top-20 z-30 bg-airy-gray/95 backdrop-blur-md border-y border-slate-200/60 py-4 mb-12 -mx-6 md:-mx-12 lg:-mx-16 px-6 md:px-12 lg:px-16 shadow-sm">
+      <div class="flex items-center justify-start md:justify-center gap-3 overflow-x-auto no-scrollbar scroll-smooth">
+        @for (category of categories; track category) {
+          <button
+            (click)="selectCategory(category)"
+            class="px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer whitespace-nowrap"
+            [class.bg-corporate-blue]="selectedCategory === category"
+            [class.text-stark-white]="selectedCategory === category"
+            [class.shadow-md]="selectedCategory === category"
+            [class.shadow-corporate-blue/20]="selectedCategory === category"
+            [class.bg-stark-white]="selectedCategory !== category"
+            [class.text-slate-600]="selectedCategory !== category"
+            [class.border]="selectedCategory !== category"
+            [class.border-slate-200]="selectedCategory !== category"
+            [class.hover:bg-slate-50]="selectedCategory !== category"
+            [class.hover:text-corporate-dark]="selectedCategory !== category"
+          >
+            {{ category }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Asymmetrical Bento CSS Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[250px] md:auto-rows-[280px]">
+      @for (proj of filteredProjects; track proj.title; let idx = $index) {
+        <div 
+          (click)="openLightbox(idx)"
+          [class]="proj.gridClass"
+          class="relative group cursor-pointer overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200/50 bg-stark-white flex flex-col"
+        >
+          <!-- Image with sleek zoom effect -->
+          <img 
+            [src]="proj.image" 
+            [alt]="proj.title" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
+
+          <!-- Hover Overlay block (Sleek corporate layout) -->
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10">
+            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+              <span class="text-accent-cyan text-3xs font-bold uppercase tracking-widest block mb-1.5">
+                // {{ proj.category }}
+              </span>
+              <h3 class="text-stark-white text-base md:text-lg font-black uppercase tracking-tight leading-tight">
+                {{ proj.title }}
+              </h3>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-span-full py-20 text-center bg-stark-white rounded-2xl border border-slate-100 shadow-sm">
+          <i class="fa-solid fa-folder-open text-slate-300 text-4xl mb-4"></i>
+          <p class="text-slate-500 font-light">No projects found in this category.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- High-Performance Lightbox Modal -->
+@if (isLightboxOpen && filteredProjects.length > 0) {
+  <div 
+    (click)="closeLightbox()"
+    class="fixed inset-0 z-[999] bg-slate-950/98 backdrop-blur-xl flex flex-col items-center justify-between py-6 px-4 md:px-8 select-none"
+  >
+    <!-- Top bar with counts and close -->
+    <div class="w-full max-w-7xl flex items-center justify-between text-stark-white z-50">
+      <span class="text-xs tracking-widest uppercase font-bold text-slate-400">
+        // GALLERY PREVIEW ({{ activeProjectIndex + 1 }} OF {{ filteredProjects.length }})
+      </span>
+      <button 
+        (click)="closeLightbox()"
+        class="w-12 h-12 flex items-center justify-center bg-slate-900/60 hover:bg-red-600 text-stark-white rounded-full border border-slate-800 hover:border-transparent transition-all duration-300 shadow-md cursor-pointer"
+        aria-label="Close Lightbox"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Middle image + nav -->
+    <div class="relative w-full max-w-5xl flex items-center justify-center my-auto px-4 md:px-16 z-40">
+      <!-- Previous Button -->
+      <button 
+        (click)="prevProject($event)"
+        class="absolute left-1 md:left-0 bg-slate-900/80 hover:bg-corporate-blue text-stark-white border border-slate-850 hover:border-transparent p-2.5 md:p-4 rounded-full transition-all duration-300 backdrop-blur-sm z-50 shadow-lg cursor-pointer hover:scale-105"
+        aria-label="Previous Project"
+      >
+        <i class="fa-solid fa-chevron-left text-sm md:text-lg"></i>
+      </button>
+
+      <!-- Lightbox Image Container -->
+      <div class="relative max-h-[70vh] max-w-full flex items-center justify-center overflow-hidden rounded-2xl shadow-2xl border border-slate-900 bg-slate-950/50">
+        <img 
+          [src]="filteredProjects[activeProjectIndex].image" 
+          [alt]="filteredProjects[activeProjectIndex].title" 
+          class="max-h-[70vh] max-w-full object-contain transition-all duration-350"
+          (click)="$event.stopPropagation()"
+        />
+      </div>
+
+      <!-- Next Button -->
+      <button 
+        (click)="nextProject($event)"
+        class="absolute right-1 md:right-0 bg-slate-900/80 hover:bg-corporate-blue text-stark-white border border-slate-850 hover:border-transparent p-2.5 md:p-4 rounded-full transition-all duration-300 backdrop-blur-sm z-50 shadow-lg cursor-pointer hover:scale-105"
+        aria-label="Next Project"
+      >
+        <i class="fa-solid fa-chevron-right text-sm md:text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Bottom bar (captions) -->
+    <div class="w-full max-w-3xl text-center z-50 pt-4">
+      <span class="text-xs font-bold text-accent-cyan tracking-widest uppercase block mb-1.5 animate-pulse">
+        // {{ filteredProjects[activeProjectIndex].category }}
+      </span>
+      <h2 class="text-stark-white text-xl md:text-2xl font-black uppercase tracking-tight">
+        {{ filteredProjects[activeProjectIndex].title }}
+      </h2>
+    </div>
+  </div>
+}
+

@@ -1,11 +1,7 @@
 <app-navbar></app-navbar>
 
-<main class="main-content-layout">
-  <app-hero></app-hero>
-  <app-about></app-about>
-  <app-services></app-services>
-  <app-why-choose-us></app-why-choose-us>
-  <app-contact></app-contact>
+<main class="pt-20 min-h-[85vh] bg-charcoal">
+  <router-outlet></router-outlet>
 </main>
 
 <app-footer></app-footer>
@@ -17,4 +13,11 @@
    class="whatsapp-floating-btn" 
    aria-label="Chat with P V R Metals on WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Global Floating Call Widget -->
+<a href="tel:+919074501397" 
+   class="call-floating-btn" 
+   aria-label="Call P V R Metals">
+  <i class="fa-solid fa-phone"></i>
 </a>

@@ -1,0 +1,329 @@
+<!-- Hero Section with Sleek Corporate Overlay & Elegant Overlapping Card -->
+<section class="relative min-h-[95vh] flex items-center justify-center bg-slate-900 overflow-hidden">
+  <!-- Full-width edge-to-edge background images and videos carousel -->
+  <div class="absolute inset-0 z-0">
+    @for (slide of heroSlides; track slide.src; let idx = $index) {
+    @if (slide.type === 'image') {
+    <img [src]="slide.src" alt="P V R Metals Industrial Facility" class="carousel-bg-image"
+      [class.opacity-90]="idx === currentImageIndex" [class.opacity-0]="idx !== currentImageIndex"
+      [attr.loading]="idx === 0 ? 'eager' : 'lazy'" />
+    } @else if (slide.type === 'video') {
+    <video [src]="slide.src" autoplay muted loop playsinline
+      class="carousel-bg-image object-cover w-full h-full absolute inset-0"
+      [class.opacity-90]="idx === currentImageIndex" [class.opacity-0]="idx !== currentImageIndex"></video>
+    }
+    }
+    <!-- Linear gradient dark overlay to make text pop beautifully -->
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
+  </div>
+
+  <div class="w-full px-6 md:px-12 lg:px-16 py-24 relative z-10">
+    <div class="max-w-3xl">
+      <!-- Sophisticated Secondary Accent Badge -->
+      <span
+        class="inline-flex items-center gap-1.5 bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan font-bold text-xs tracking-widest uppercase px-3 py-1.5 rounded-full mb-8">
+        <span class="w-1.5 h-1.5 bg-accent-cyan rounded-full animate-ping"></span>
+        ESTABLISHED 2012 | SOUTH INDIA B2B & B2C LEADER
+      </span>
+
+      <!-- Elegant & Large Headline with Thinner weight -->
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-light text-stark-white leading-tight tracking-tight uppercase mb-6">
+        Transforming <span class="font-semibold text-accent-cyan">Possibility</span> <br>
+        Into <span class="font-semibold text-accent-cyan">Performance</span>
+      </h1>
+
+      <!-- Sophisticated Corporate Sub-headline -->
+      <p class="text-lg md:text-xl text-slate-300 font-light max-w-2xl leading-relaxed mb-10">
+        Premium Steel & Metal Fabrication in Malappuram since 2012. We deliver customized architectural frames and
+        high-volume industrial steel components with absolute structural integrity.
+      </p>
+
+      <!-- Sleek Rounded Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <a routerLink="/contact"
+          class="inline-block text-center bg-corporate-blue hover:bg-corporate-blue-hover text-stark-white font-medium tracking-wide text-base px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+          Request A Quote <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        </a>
+        <a routerLink="/services"
+          class="inline-block text-center bg-white/10 hover:bg-white/20 text-stark-white font-medium tracking-wide text-base px-8 py-4 rounded-full border border-white/20 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+          Explore Services <i class="fa-solid fa-screwdriver-wrench ml-2 text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek white info card overlapping the bottom of the hero section -->
+
+</section>
+
+<!-- Full-width Trust Banner (ISO Certified Banner) -->
+<div class="bg-slate-900 border-y border-slate-800 py-6 relative z-30 shadow-md">
+  <div class="w-full px-6 md:px-12 lg:px-16 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <span class="flex h-3 w-3 relative shrink-0">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A859] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00A859]"></span>
+      </span>
+      <div>
+        <h4 class="text-sm font-bold text-stark-white uppercase tracking-wider">ISO 9001:2015 CERTIFIED ENTERPRISE</h4>
+        <p class="text-xs text-slate-400">Audited quality management system for heavy steel structural fabrication.</p>
+      </div>
+    </div>
+    <div
+      class="flex items-center gap-4 text-xs font-bold text-slate-300 uppercase tracking-widest bg-slate-950/40 border border-slate-800 rounded-full px-4 py-2">
+      <span class="text-accent-cyan">VERIFIED B2B ENTERPRISE</span>
+      <span class="w-1.5 h-1.5 bg-slate-700 rounded-full"></span>
+      <span class="text-emerald-500">100% COMPLIANT METRICS</span>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Overlapping Placeholder (renders below Hero on mobile) -->
+<section class="py-6 bg-airy-gray md:hidden border-b border-slate-200/50">
+  <div class="w-full px-6 md:px-12 lg:px-16">
+    <div class="bg-stark-white rounded-xl shadow-md border border-slate-100 p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <i class="fa-solid fa-award text-corporate-blue text-xl mt-1"></i>
+        <div>
+          <h3 class="text-base font-bold text-corporate-dark">Customer Centricity & Quality</h3>
+          <p class="text-xs text-slate-500">Meticulous material analysis and ultrasonic QC checks on all tonnages.</p>
+        </div>
+      </div>
+      <a routerLink="/about"
+        class="text-center bg-slate-50 hover:bg-slate-100 text-corporate-blue font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg border border-slate-200">
+        Learn Our Standards
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Indicators Grid -->
+<section class="py-20 md:pt-32 bg-airy-gray border-b border-slate-200/50">
+  <div class="w-full px-6 md:px-12 lg:px-16">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block mb-3">// ENTERPRISE
+        VALIDATION</span>
+      <h2 class="text-3xl md:text-4xl font-semibold text-corporate-dark uppercase">A TRUSTED REGIONAL INDUSTRY LEADER
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Grid Card 1 -->
+      <div
+        class="bg-stark-white p-8 rounded-2xl shadow-md hover:shadow-2xl border border-slate-100/80 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
+        <div>
+          <span class="text-xs font-bold text-accent-cyan tracking-wider uppercase block mb-3">// PLATFORM
+            DIRECTORY</span>
+          <h3 class="text-xl font-bold text-corporate-dark mb-4">JD MART CERTIFIED</h3>
+          <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+            Proudly listed as an elite enterprise partner on JD Mart, showcasing our verified supplier status and
+            capacity for high-tonnage metal supplies in South India.
+          </p>
+        </div>
+        <div
+          class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-corporate-blue font-bold text-xs tracking-wider uppercase">
+          <i class="fa-solid fa-square-check text-accent-cyan text-sm animate-pulse"></i> HIGH VOLUME VERIFIED
+        </div>
+      </div>
+
+      <!-- Grid Card 2 -->
+      <div
+        class="bg-stark-white p-8 rounded-2xl shadow-md hover:shadow-2xl border border-slate-100/80 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
+        <div>
+          <span class="text-xs font-bold text-accent-cyan tracking-wider uppercase block mb-3">// CORE PROFILE</span>
+          <h3 class="text-xl font-bold text-corporate-dark mb-4">B2B & B2C TRUST</h3>
+          <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+            Partnering with major commercial developers, infrastructure builders, and customized residential projects.
+            We supply exact industrial engineering output.
+          </p>
+        </div>
+        <div
+          class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-corporate-blue font-bold text-xs tracking-wider uppercase">
+          <i class="fa-solid fa-circle-nodes text-accent-cyan text-sm"></i> ENTIRE SECTOR COVERAGE
+        </div>
+      </div>
+
+      <!-- Grid Card 3 -->
+      <div
+        class="bg-stark-white p-8 rounded-2xl shadow-md hover:shadow-2xl border border-slate-100/80 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
+        <div>
+          <span class="text-xs font-bold text-accent-cyan tracking-wider uppercase block mb-3">// ESTABLISHED
+            LEGACY</span>
+          <h3 class="text-xl font-bold text-corporate-dark mb-4">SINCE 2012</h3>
+          <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+            Operating from our headquarters in Velimukku, Malappuram for over 14 years. Our reputation is built on pure
+            precision, durable coating standards, and verified steel weights.
+          </p>
+        </div>
+        <div
+          class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-corporate-blue font-bold text-xs tracking-wider uppercase">
+          <i class="fa-solid fa-shield text-accent-cyan text-sm"></i> 100% COMPLIANT METRICS
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Services Grid Section -->
+<section class="py-24 bg-airy-gray border-b border-slate-200/50">
+  <div class="w-full px-6 md:px-12 lg:px-16">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block mb-3">// PREMIER
+        FABRICATION</span>
+      <h2 class="text-3xl md:text-4xl font-semibold text-corporate-dark uppercase">OUR 6 CORE SERVICES</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (service of services; track service.title; let idx = $index) {
+      <div
+        class="service-card animate-on-scroll bg-stark-white flex flex-col justify-between transition-all duration-300 group">
+        <!-- Banner Image with gradient overlay and hover scale effect -->
+        <div class="h-48 w-full overflow-hidden relative">
+          <img [src]="service.image" [alt]="service.title"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+
+          <!-- Floating Icon over the image -->
+          <div
+            class="absolute bottom-4 left-6 w-12 h-12 bg-corporate-blue group-hover:bg-accent-cyan text-stark-white rounded-none flex items-center justify-center shadow-lg border border-white/10 transition-colors duration-300">
+            <i [class]="service.icon + ' text-xl'"></i>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <h3
+              class="text-xl font-bold text-corporate-dark mb-3 group-hover:text-accent-cyan transition-colors duration-300">
+              {{ service.title }}</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed mb-4">
+              {{ service.desc }}
+            </p>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-corporate-blue font-bold text-xs tracking-wider uppercase">
+            <i class="fa-solid fa-circle-check text-accent-cyan text-sm"></i> Certified Standards
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="mt-12 text-center">
+      <a routerLink="/services"
+        class="inline-block bg-corporate-blue hover:bg-corporate-blue-hover text-stark-white font-medium tracking-wide text-base px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+        Know More <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sleek Corporate Capability Section -->
+<section class="py-24 bg-stark-white">
+  <div class="w-full px-6 md:px-12 lg:px-16">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+
+      <!-- Left Text Panel -->
+      <div class="lg:w-1/2 space-y-6">
+        <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block">// ARCHITECTURAL
+          FOUNDATION</span>
+        <h2 class="text-3xl md:text-5xl font-light text-corporate-dark leading-tight uppercase">
+          ENGINEERED STEEL SOLUTIONS FOR <span class="font-bold text-corporate-blue">ENTERPRISE SCALE</span>
+        </h2>
+        <p class="text-slate-500 text-base md:text-lg leading-relaxed font-light">
+          At P V R Metals, we combine precision CNC component crafting with certified structural welding to manufacture
+          resilient, high-load-bearing steel frames. We actively support commercial developers and heavy-duty industrial
+          operators across Kerala, ensuring absolute adherence to architectural safety tolerances.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6 py-4">
+          <div class="border-l-4 border-accent-cyan pl-4">
+            <h4 class="text-3xl font-bold text-corporate-dark">100%</h4>
+            <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Quality Compliant</p>
+          </div>
+          <div class="border-l-4 border-accent-cyan pl-4">
+            <h4 class="text-3xl font-bold text-corporate-dark">500+</h4>
+            <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Completed Projects</p>
+          </div>
+        </div>
+
+        <div>
+          <a routerLink="/about"
+            class="inline-block bg-corporate-blue hover:bg-corporate-blue-hover text-stark-white font-medium tracking-wide text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300">
+            Learn More About Us <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Panel with Soft Overlapping Graphics -->
+      <div class="lg:w-1/2 relative">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-100">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80"
+            alt="Heavy welding and structural fabrication at PVR Metals"
+            class="w-full h-64 sm:h-80 md:h-96 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+        </div>
+        <!-- Overlapping Ambient Card -->
+        <div
+          class="absolute -bottom-6 -left-6 bg-stark-white border border-slate-100 rounded-xl p-6 max-w-xs shadow-xl hidden sm:block">
+          <div class="flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">ISO COMPLIANCE</span>
+          </div>
+          <h4 class="text-base font-bold text-corporate-dark mb-1">RIGID QC PROTOCOL</h4>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Every fabricated steel joist, girder, and structural gusset undergoes certified dimension checks.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Client Testimonials Marquee Section -->
+<section class="py-24 bg-airy-gray border-t border-slate-200/50">
+  <div class="w-full px-6 md:px-12 lg:px-16 mb-12">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block mb-3">// ENTERPRISE
+        REVIEWS</span>
+      <h2 class="text-3xl md:text-4xl font-semibold text-corporate-dark uppercase">WHAT OUR PARTNERS SAY</h2>
+    </div>
+  </div>
+
+  <div class="marquee-container">
+    <div class="marquee-track">
+      @for (group of [1, 2, 3, 4]; track group) {
+      <div class="marquee-group">
+        @for (t of testimonials; track t.author) {
+        <div
+          class="testimonial-card bg-stark-white p-8 rounded-2xl shadow-md border border-slate-100/80 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex text-amber-500 gap-1 text-sm">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-600 text-sm md:text-base italic leading-relaxed">
+              "{{ t.quote }}"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-corporate-blue/5 rounded-full flex items-center justify-center text-corporate-blue font-bold text-sm">
+              {{ t.author.charAt(0) }}
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-corporate-dark leading-tight">{{ t.author }}</h4>
+              <p class="text-xs text-slate-400 font-semibold">{{ t.role }}</p>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</section>

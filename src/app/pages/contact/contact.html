@@ -1,0 +1,168 @@
+<section class="py-20 bg-airy-gray animate-fade-in">
+  <div class="w-full px-6 md:px-12 lg:px-16 max-w-7xl mx-auto">
+    <!-- Section Header (Sleek Corporate style) -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-corporate-blue font-bold text-xs tracking-widest uppercase block mb-3">// GET IN TOUCH</span>
+      <h1 class="text-4xl md:text-5xl font-light text-corporate-dark uppercase tracking-tight leading-tight">
+        CONTACT US & <span class="font-bold text-corporate-blue">REQUEST A QUOTE</span>
+      </h1>
+      <p class="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mt-4 font-light">
+        Have blueprints or specs to estimate? Get in touch with our Velimukku fabrication headquarters directly. Our
+        engineering team is ready to analyze your scope.
+      </p>
+    </div>
+
+    <!-- Main Content: Two-column layout for Form and Info -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-16">
+
+      <!-- Left Column: Request a Quote Form (lg:col-span-7) -->
+      <div class="lg:col-span-7 bg-stark-white border border-slate-200/60 p-8 md:p-10 rounded-2xl shadow-md">
+        <h2 class="text-2xl font-bold text-corporate-dark mb-6 pb-4 border-b border-slate-100 uppercase tracking-tight">
+          // REQUEST A QUOTE
+        </h2>
+
+        @if (isSubmitted()) {
+        <!-- Polished Success Alert Box -->
+        <div
+          class="bg-gradient-to-tr from-corporate-blue to-accent-cyan text-stark-white rounded-xl p-8 animate-fade-in shadow-lg">
+          <h3 class="text-2xl font-bold uppercase mb-4">REQUEST RECEIVED!</h3>
+          <p class="font-light text-base leading-relaxed text-stark-white/95">
+            Our engineering department will review your parameters and contact you with accurate tonnage pricing within
+            24 working hours.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-2xs font-bold uppercase tracking-wider text-stark-white/80">
+            <i class="fa-solid fa-satellite-dish animate-pulse"></i> SECURE ENCRYPTED CONNECTIVITY ESTABLISHED
+          </div>
+        </div>
+        } @else {
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Name Input -->
+            <div>
+              <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">FULL NAME /
+                COMPANY *</label>
+              <input type="text" name="name" [(ngModel)]="formData.name" required placeholder="e.g. JOHN ENTERPRISES"
+                class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+            </div>
+
+            <!-- Phone Input -->
+            <div>
+              <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">CONTACT PHONE
+                *</label>
+              <input type="tel" name="phone" [(ngModel)]="formData.phone" required placeholder="e.g. +91 90745 01397"
+                class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Email Input -->
+            <div>
+              <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">EMAIL
+                ADDRESS</label>
+              <input type="email" name="email" [(ngModel)]="formData.email" placeholder="e.g. info@company.com"
+                class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+            </div>
+
+            <!-- Subject Input -->
+            <div>
+              <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">SERVICE
+                CATEGORY</label>
+              <select name="subject" [(ngModel)]="formData.subject"
+                class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors">
+                <option value="">SELECT SPECIALIZATION</option>
+                <option value="Structural Metal Fabricators">Structural Metal Fabricators</option>
+                <option value="Bespoke Metal Solutions">Bespoke Metal Solutions</option>
+                <option value="Custom Fabrication Solutions">Custom Fabrication Solutions</option>
+                <option value="Assembly/Welding">Assembly & Welding Services</option>
+                <option value="Other">Other Services</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Message Input -->
+          <div>
+            <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">PROJECT PARAMETERS
+              & SPECIFICATIONS *</label>
+            <textarea name="message" [(ngModel)]="formData.message" required rows="5"
+              placeholder="Detail the estimated dimensions, raw steel grade required, specific load-bearing requirements, or welding details..."
+              class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors"></textarea>
+          </div>
+
+          <!-- Submit Button (Sleek Solid Corporate Blue CTA) -->
+          <button type="submit" [disabled]="!contactForm.form.valid"
+            class="w-full bg-corporate-blue disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed hover:bg-blue-800 text-stark-white font-bold tracking-wider uppercase text-sm py-4 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer block text-center">
+            SUBMIT REQUEST <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+          </button>
+        </form>
+        }
+      </div>
+
+      <!-- Right Column: Headquarters Info Card (lg:col-span-5) -->
+      <div class="lg:col-span-5">
+
+        <!-- Headquarters & Info Card -->
+        <div
+          class="bg-stark-white border border-slate-200/60 p-8 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300">
+          <div
+            class="w-10 h-10 bg-corporate-blue/5 rounded-xl flex items-center justify-center text-corporate-blue mb-4">
+            <i class="fa-solid fa-location-dot text-lg"></i>
+          </div>
+          <h3 class="font-bold text-corporate-dark text-xs uppercase tracking-wider mb-4">// HEADQUARTERS</h3>
+
+          <div class="space-y-5">
+            <div>
+              <h4 class="text-2xs font-bold text-slate-400 uppercase tracking-widest mb-1">Geographic Coordinates</h4>
+              <p class="text-slate-600 text-sm font-light leading-relaxed">
+                NH Padikkal, P.O. Velimukku,<br>
+                Malappuram, Kerala 676317
+              </p>
+            </div>
+
+            <div>
+              <h4 class="text-2xs font-bold text-slate-400 uppercase tracking-widest mb-1">Landmark Indicator</h4>
+              <p class="text-slate-600 text-sm font-light leading-relaxed">
+                Close proximity to Cherali IOC (Indian Oil Corporation) fuel pump.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <h4 class="text-2xs font-bold text-slate-400 uppercase tracking-widest mb-1">Phone</h4>
+                <a href="tel:+919074501397"
+                  class="text-corporate-blue hover:text-blue-800 text-sm font-semibold transition-colors duration-200">
+                  +91 90745 01397
+                </a>
+              </div>
+              <div>
+                <h4 class="text-2xs font-bold text-slate-400 uppercase tracking-widest mb-1">Email</h4>
+                <a href="mailto:info@pvrmetals.com"
+                  class="text-corporate-blue hover:text-blue-800 text-sm font-semibold transition-colors duration-200 break-all">
+                  info@pvrmetals.com
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <h4 class="text-2xs font-bold text-slate-400 uppercase tracking-widest mb-1">Operating Hours</h4>
+              <p class="text-slate-600 text-sm font-light mb-2">Mon - Sat: 9:00 AM – 8:00 PM</p>
+              <span
+                class="inline-block bg-rose-50 border border-rose-100 text-rose-600 text-2xs font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                Sunday: Closed
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Expansive Full-Width Google Map Banner (Bottom edge-to-edge of viewport) -->
+  <div class="w-full mt-12 border-t border-b border-slate-200/50 bg-stark-white shadow-inner">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3914.8878202970725!2d75.89216701528659!3d11.100140292083547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba651ff2c3a8ca9%3A0x16aba2231e3fec66!2sP+V+R+Metals!5e0!3m2!1sen!2sin!4v1687000000000!5m2!1sen!2sin"
+      class="w-full h-96 md:h-[450px] border-none block" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
