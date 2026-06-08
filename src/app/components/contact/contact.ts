@@ -29,7 +29,11 @@ export class ContactComponent {
 
   constructor(private fb: FormBuilder) {
     this.contactForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(2)]],
+      name: ['', [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.pattern(/^[a-zA-Z][a-zA-Z\s\-.']*$/)
+      ]],
       phone: ['', [Validators.required, Validators.pattern(/^[0-9+\s-]{10,15}$/)]],
       email: ['', [Validators.required, Validators.email]],
       service: ['', Validators.required],

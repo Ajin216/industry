@@ -35,22 +35,48 @@
           </div>
         </div>
         } @else {
-        <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="space-y-6">
+        <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" class="space-y-6" novalidate>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Name Input -->
             <div>
               <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">FULL NAME /
                 COMPANY *</label>
-              <input type="text" name="name" [(ngModel)]="formData.name" required placeholder="e.g. JOHN ENTERPRISES"
+              <input type="text" name="name" [(ngModel)]="formData.name" required minlength="2" pattern="^[a-zA-Z][a-zA-Z\s\-.']*$" placeholder="e.g. JOHN ENTERPRISES"
+                #nameModel="ngModel"
+                [class.border-red-500]="nameModel.invalid && (nameModel.dirty || nameModel.touched || contactForm.submitted)"
                 class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+              @if (nameModel.invalid && (nameModel.dirty || nameModel.touched || contactForm.submitted)) {
+                <span class="text-xs text-red-500 mt-1.5 block flex items-center gap-1">
+                  <i class="fa-solid fa-circle-exclamation text-3xs"></i>
+                  @if (nameModel.errors?.['required']) {
+                    Name is required.
+                  } @else if (nameModel.errors?.['pattern']) {
+                    Name cannot start with a space or number, and must contain only letters/spaces.
+                  } @else if (nameModel.errors?.['minlength']) {
+                    Name must be at least 2 characters long.
+                  }
+                </span>
+              }
             </div>
 
             <!-- Phone Input -->
             <div>
               <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">CONTACT PHONE
                 *</label>
-              <input type="tel" name="phone" [(ngModel)]="formData.phone" required placeholder="e.g. +91 90745 01397"
+              <input type="tel" name="phone" [(ngModel)]="formData.phone" required pattern="^[0-9+\s-]{10,15}$" placeholder="e.g. +91 90745 01397"
+                #phoneModel="ngModel"
+                [class.border-red-500]="phoneModel.invalid && (phoneModel.dirty || phoneModel.touched || contactForm.submitted)"
                 class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+              @if (phoneModel.invalid && (phoneModel.dirty || phoneModel.touched || contactForm.submitted)) {
+                <span class="text-xs text-red-500 mt-1.5 block flex items-center gap-1">
+                  <i class="fa-solid fa-circle-exclamation text-3xs"></i>
+                  @if (phoneModel.errors?.['required']) {
+                    Phone number is required.
+                  } @else if (phoneModel.errors?.['pattern']) {
+                    Valid 10-15 digit phone is required.
+                  }
+                </span>
+              }
             </div>
           </div>
 
@@ -58,16 +84,30 @@
             <!-- Email Input -->
             <div>
               <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">EMAIL
-                ADDRESS</label>
-              <input type="email" name="email" [(ngModel)]="formData.email" placeholder="e.g. info@company.com"
+                ADDRESS *</label>
+              <input type="email" name="email" [(ngModel)]="formData.email" required email placeholder="e.g. info@company.com"
+                #emailModel="ngModel"
+                [class.border-red-500]="emailModel.invalid && (emailModel.dirty || emailModel.touched || contactForm.submitted)"
                 class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors" />
+              @if (emailModel.invalid && (emailModel.dirty || emailModel.touched || contactForm.submitted)) {
+                <span class="text-xs text-red-500 mt-1.5 block flex items-center gap-1">
+                  <i class="fa-solid fa-circle-exclamation text-3xs"></i>
+                  @if (emailModel.errors?.['required']) {
+                    Email address is required.
+                  } @else if (emailModel.errors?.['email']) {
+                    Please enter a valid email address.
+                  }
+                </span>
+              }
             </div>
 
             <!-- Subject Input -->
             <div>
               <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">SERVICE
-                CATEGORY</label>
-              <select name="subject" [(ngModel)]="formData.subject"
+                CATEGORY *</label>
+              <select name="subject" [(ngModel)]="formData.subject" required
+                #subjectModel="ngModel"
+                [class.border-red-500]="subjectModel.invalid && (subjectModel.dirty || subjectModel.touched || contactForm.submitted)"
                 class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors">
                 <option value="">SELECT SPECIALIZATION</option>
                 <option value="Structural Metal Fabricators">Structural Metal Fabricators</option>
@@ -76,6 +116,12 @@
                 <option value="Assembly/Welding">Assembly & Welding Services</option>
                 <option value="Other">Other Services</option>
               </select>
+              @if (subjectModel.invalid && (subjectModel.dirty || subjectModel.touched || contactForm.submitted)) {
+                <span class="text-xs text-red-500 mt-1.5 block flex items-center gap-1">
+                  <i class="fa-solid fa-circle-exclamation text-3xs"></i>
+                  Please select a service specialization.
+                </span>
+              }
             </div>
           </div>
 
@@ -83,9 +129,21 @@
           <div>
             <label class="block text-corporate-dark text-xs font-bold uppercase tracking-wider mb-2">PROJECT PARAMETERS
               & SPECIFICATIONS *</label>
-            <textarea name="message" [(ngModel)]="formData.message" required rows="5"
+            <textarea name="message" [(ngModel)]="formData.message" required minlength="10" rows="5"
               placeholder="Detail the estimated dimensions, raw steel grade required, specific load-bearing requirements, or welding details..."
+              #messageModel="ngModel"
+              [class.border-red-500]="messageModel.invalid && (messageModel.dirty || messageModel.touched || contactForm.submitted)"
               class="w-full bg-stark-white border border-slate-200 focus:border-corporate-blue focus:ring-0 text-corporate-dark text-sm py-3 px-4 rounded-md outline-none transition-colors"></textarea>
+            @if (messageModel.invalid && (messageModel.dirty || messageModel.touched || contactForm.submitted)) {
+              <span class="text-xs text-red-500 mt-1.5 block flex items-center gap-1">
+                <i class="fa-solid fa-circle-exclamation text-3xs"></i>
+                @if (messageModel.errors?.['required']) {
+                  Description is required.
+                } @else if (messageModel.errors?.['minlength']) {
+                  Description must be at least 10 characters long.
+                }
+              </span>
+            }
           </div>
 
           <!-- Submit Button (Sleek Solid Corporate Blue CTA) -->

@@ -78,7 +78,14 @@
             </div>
             @if (isFieldInvalid('name')) {
             <span class="error-msg">
-              <i class="fa-solid fa-circle-exclamation"></i> Name is required (minimum 2 characters).
+              <i class="fa-solid fa-circle-exclamation"></i>
+              @if (contactForm.get('name')?.hasError('required')) {
+                Name is required.
+              } @else if (contactForm.get('name')?.hasError('pattern')) {
+                Name cannot start with a space or number, and must contain only letters/spaces.
+              } @else if (contactForm.get('name')?.hasError('minlength')) {
+                Name must be at least 2 characters long.
+              }
             </span>
             }
           </div>

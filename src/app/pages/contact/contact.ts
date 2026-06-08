@@ -19,20 +19,24 @@ export class ContactComponent {
 
   isSubmitted = signal(false);
 
-  onSubmit() {
+  onSubmit(form?: any) {
     // Process form inputs - visual confirmation for brutalist form
     if (this.formData.name && this.formData.phone) {
       console.log('Contact form submitted:', this.formData);
       this.isSubmitted.set(true);
       // Reset form fields after delay
       setTimeout(() => {
-        this.formData = {
-          name: '',
-          email: '',
-          phone: '',
-          subject: '',
-          message: ''
-        };
+        if (form) {
+          form.resetForm();
+        } else {
+          this.formData = {
+            name: '',
+            email: '',
+            phone: '',
+            subject: '',
+            message: ''
+          };
+        }
         this.isSubmitted.set(false);
       }, 5000);
     }
